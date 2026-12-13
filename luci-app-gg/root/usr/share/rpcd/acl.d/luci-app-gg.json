@@ -5,11 +5,14 @@
             "uci": [ "gg" ],
             "ubus": {
                 "rc": [ "*" ],
-                "luci.gg": [ "*" ]
+                "luci.gg": [ "*" ],
+                "file": [ "list", "lstat", "read" ]
             },
             "file": {
                 "/etc/gg/profiles/*.json": ["read"],
                 "/etc/gg/subscriptions/*.json": ["read"],
+                "/etc/gg/rules": ["list"],
+                "/etc/gg/rules/*.json": ["lstat", "read"],
                 "/etc/gg/run/config.json": ["read"],
                 "/var/log/gg/*.log": ["read"],
                 "/tmp/log/gg/*.log": ["read"]
@@ -17,9 +20,13 @@
         },
         "write": {
             "uci": [ "gg" ],
+            "ubus": {
+                "file": [ "write", "remove" ]
+            },
             "file": {
                 "/etc/gg/profiles/*.json": ["write"],
                 "/etc/gg/subscriptions/*.json": ["write"],
+                "/etc/gg/rules/*.json": ["lstat", "write", "remove"],
                 "/etc/gg/run/config.json": ["write"],
                 "/var/log/gg/*.log": ["write"],
                 "/tmp/log/gg/*.log": ["write"]

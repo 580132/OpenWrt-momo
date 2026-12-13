@@ -17,6 +17,14 @@
             "path": "gg/app"
         }
     },
+    "admin/services/gg/rules": {
+        "title": "Rule Files",
+        "order": 55,
+        "action": {
+            "type": "view",
+            "path": "gg/rules"
+        }
+    },
     "admin/services/gg/log": {
         "title": "Log",
         "order": 60,

@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=gg
 PKG_VERSION:=2026.10.14
-PKG_RELEASE:=14
+PKG_RELEASE:=15
 
 PKG_LICENSE:=GPL-3.0+
 PKG_MAINTAINER:=Joseph Mory <morytyann@gmail.com>
@@ -27,6 +27,7 @@ define Package/gg/install
 	$(INSTALL_DIR) $(1)/etc/gg/scripts
 	$(INSTALL_DIR) $(1)/etc/gg/profiles
 	$(INSTALL_DIR) $(1)/etc/gg/subscriptions
+	$(INSTALL_DIR) $(1)/etc/gg/rules
 	$(INSTALL_DIR) $(1)/etc/gg/run
 	$(INSTALL_DIR) $(1)/etc/gg/core
 

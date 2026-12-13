@@ -14,6 +14,7 @@
 ## 功能
 
 - 订阅管理（远程或本地）
+- 规则文件编辑：在 LuCI「规则文件」页面管理 `/etc/gg/rules/*.json`；需在 sing-box 配置中自行引用，保存不会自动重载服务
 - 核心更新（稳定版 / 预览版 / 回滚）
 - 定时重启
 - 应用日志、核心日志与调试日志
@@ -90,13 +91,13 @@ wget -O - https://github.com/580132/OpenWrt-momo/raw/refs/heads/main/install-rel
 
 ```shell
 # 文件名里带有版本号，请从发布页取当前的
-wget https://github.com/580132/OpenWrt-momo/releases/latest/download/gg-2026.10.14-r14.apk
-wget https://github.com/580132/OpenWrt-momo/releases/latest/download/luci-app-gg-1.2.2-r16.apk
+wget https://github.com/580132/OpenWrt-momo/releases/latest/download/gg-2026.10.14-r15.apk
+wget https://github.com/580132/OpenWrt-momo/releases/latest/download/luci-app-gg-1.2.2-r17.apk
 wget https://github.com/580132/OpenWrt-momo/releases/latest/download/luci-i18n-gg-<语言>-<版本>.apk
 
 # 安装
-apk add --allow-untrusted ./gg-2026.10.14-r14.apk \
-                       ./luci-app-gg-1.2.2-r16.apk
+apk add --allow-untrusted ./gg-2026.10.14-r15.apk \
+                       ./luci-app-gg-1.2.2-r17.apk
 ```
 
 `sing-box` 等依赖仍然从 OpenWrt 官方软件源获取。
@@ -125,8 +126,8 @@ wget -O - https://github.com/580132/OpenWrt-momo/raw/refs/heads/main/uninstall.s
 `PKG_VERSION` 跟随上游版本，`PKG_RELEASE` 是本 fork 自己的修订号，每次发版递增。
 
 ```
-luci-app-gg  1.2.2-r16        (PKG_VERSION:=1.2.2, PKG_RELEASE:=16)
-gg           2026.10.14-r14
+luci-app-gg  1.2.2-r17        (PKG_VERSION:=1.2.2, PKG_RELEASE:=17)
+gg           2026.10.14-r15
 ```
 
 `-rN` 的排序高于上游的 `-r1`，因此包管理器会优先安装本仓库的构建产物，而不是上游的。

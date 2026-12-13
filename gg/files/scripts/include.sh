@@ -8,6 +8,7 @@
 HOME_DIR="/etc/gg"
 PROFILES_DIR="$HOME_DIR/profiles"
 SUBSCRIPTIONS_DIR="$HOME_DIR/subscriptions"
+RULES_DIR="$HOME_DIR/rules"
 
 ## run
 RUN_DIR="$HOME_DIR/run"
@@ -50,6 +51,7 @@ get_paths() {
 	json_add_string home_dir "$HOME_DIR"
 	json_add_string profiles_dir "$PROFILES_DIR"
 	json_add_string subscriptions_dir "$SUBSCRIPTIONS_DIR"
+	json_add_string rules_dir "$RULES_DIR"
 
 	json_add_string run_dir "$RUN_DIR"
 	json_add_string run_profile_path "$RUN_PROFILE_PATH"
@@ -124,6 +126,9 @@ prepare_files() {
 	fi
 	if [ ! -d "$CORE_DIR" ]; then
 		mkdir -p "$CORE_DIR"
+	fi
+	if [ ! -d "$RULES_DIR" ]; then
+		mkdir -p "$RULES_DIR"
 	fi
 }
 

@@ -785,3 +785,45 @@ msgstr "用户代理（UA）"
 #: applications/luci-app-gg/htdocs/luci-static/resources/view/gg/app.js:350
 msgid "procd Config"
 msgstr "procd 配置"
+
+msgid "Rule Files"
+msgstr "规则文件"
+
+msgid "New File"
+msgstr "新建文件"
+
+msgid "File Name"
+msgstr "文件名"
+
+msgid "Save File"
+msgstr "保存文件"
+
+msgid "Delete File"
+msgstr "删除文件"
+
+msgid "Use a .json filename containing only letters, numbers, dots, hyphens or underscores."
+msgstr "请使用仅包含英文字母、数字、点、连字符或下划线的 .json 文件名。"
+
+msgid "To create another file, choose New File first."
+msgstr "要创建其他文件，请先点击“新建文件”。"
+
+msgid "This file already exists. Select it from the list to edit."
+msgstr "文件已存在，请从列表中选择它进行编辑。"
+
+msgid "Invalid JSON: "
+msgstr "JSON 格式无效："
+
+msgid "Choose a rule file to delete."
+msgstr "请先选择要删除的规则文件。"
+
+msgid "Delete rule file %s?"
+msgstr "确定删除规则文件 %s 吗？"
+
+msgid "Edit JSON files in /etc/gg/rules/. Reference them from your sing-box configuration. Saving does not reload the service."
+msgstr "编辑 /etc/gg/rules/ 中的 JSON 文件。请在 sing-box 配置中自行引用；保存文件不会重载服务。"
+
+msgid "Only regular JSON files can be edited."
+msgstr "只能编辑普通 JSON 文件。"
+
+msgid "Rule directory is unavailable."
+msgstr "规则目录不可用。"

@@ -62,6 +62,9 @@ if [ "$(uci -q get gg.subscription)" = "subscription" ] &&
 	uci -q del gg.subscription
 fi
 
+# rules directory for installations predating the editor
+mkdir -p "$IPKG_INSTROOT/etc/gg/rules"
+
 # commit
 uci commit gg
 

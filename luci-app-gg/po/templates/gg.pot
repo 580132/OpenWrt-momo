@@ -778,3 +778,45 @@ msgstr ""
 #: applications/luci-app-gg/htdocs/luci-static/resources/view/gg/app.js:350
 msgid "procd Config"
 msgstr ""
+
+msgid "Rule Files"
+msgstr ""
+
+msgid "New File"
+msgstr ""
+
+msgid "File Name"
+msgstr ""
+
+msgid "Save File"
+msgstr ""
+
+msgid "Delete File"
+msgstr ""
+
+msgid "Use a .json filename containing only letters, numbers, dots, hyphens or underscores."
+msgstr ""
+
+msgid "To create another file, choose New File first."
+msgstr ""
+
+msgid "This file already exists. Select it from the list to edit."
+msgstr ""
+
+msgid "Invalid JSON: "
+msgstr ""
+
+msgid "Choose a rule file to delete."
+msgstr ""
+
+msgid "Delete rule file %s?"
+msgstr ""
+
+msgid "Edit JSON files in /etc/gg/rules/. Reference them from your sing-box configuration. Saving does not reload the service."
+msgstr ""
+
+msgid "Only regular JSON files can be edited."
+msgstr ""
+
+msgid "Rule directory is unavailable."
+msgstr ""

@@ -14,6 +14,7 @@ Runs the sing-box core on OpenWrt: subscriptions and core updates, nothing else.
 ## Feature
 
 - Subscription management, remote or local
+- Rule file editor: manage `/etc/gg/rules/*.json` in LuCI; reference files from the sing-box profile yourself (saving does not reload the service)
 - Core Update (stable / preview / rollback)
 - Scheduled Restart
 - App, core and debug logs
@@ -92,13 +93,13 @@ are unsigned, so `--allow-untrusted` is required to skip signature verification.
 
 ```shell
 # the file names carry the version, take them from the release page
-wget https://github.com/580132/OpenWrt-momo/releases/latest/download/gg-2026.10.14-r14.apk
-wget https://github.com/580132/OpenWrt-momo/releases/latest/download/luci-app-gg-1.2.2-r16.apk
+wget https://github.com/580132/OpenWrt-momo/releases/latest/download/gg-2026.10.14-r15.apk
+wget https://github.com/580132/OpenWrt-momo/releases/latest/download/luci-app-gg-1.2.2-r17.apk
 wget https://github.com/580132/OpenWrt-momo/releases/latest/download/luci-i18n-gg-<language>-<version>.apk
 
 # install
-apk add --allow-untrusted ./gg-2026.10.14-r14.apk \
-                       ./luci-app-gg-1.2.2-r16.apk
+apk add --allow-untrusted ./gg-2026.10.14-r15.apk \
+                       ./luci-app-gg-1.2.2-r17.apk
 ```
 
 Dependencies such as `sing-box` are still fetched from the official
@@ -129,8 +130,8 @@ Note that the steps above may change base on config.
 number and is incremented on every release.
 
 ```
-luci-app-gg  1.2.2-r16   (PKG_VERSION:=1.2.2, PKG_RELEASE:=16)
-gg           2026.10.14-r14
+luci-app-gg  1.2.2-r17   (PKG_VERSION:=1.2.2, PKG_RELEASE:=17)
+gg           2026.10.14-r15
 ```
 
 `-rN` sorts above the upstream `-r1`, so a package manager picks this build up instead
