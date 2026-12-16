@@ -96,7 +96,9 @@ return view.extend({
             'type': 'text',
             'placeholder': 'example.json'
         });
-        const listBody = E('tbody', { 'class': 'tbody cbi-section-table-tbody' });
+        const listBody = E('div', {
+            'style': 'display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:.4em;'
+        });
 
         let files = [];
         let selected = '';
@@ -129,20 +131,21 @@ return view.extend({
                 });
                 const removeButton = E('button', {
                     'class': 'cbi-button cbi-button-remove',
-                    'type': 'button'
-                }, _('Remove'));
+                    'type': 'button',
+                    'title': _('Remove'),
+                    'aria-label': _('Remove'),
+                    'style': 'flex:0 0 auto;'
+                }, '\u00d7');
                 removeButton.addEventListener('click', function () {
                     entries.splice(index, 1);
                     renderEntries();
                 });
-                listBody.appendChild(E('tr', { 'class': 'tr cbi-section-table-row' }, [
-                    E('td', { 'class': 'td cbi-value-field' }, input),
-                    E('td', { 'class': 'td', 'style': 'width:1%' }, removeButton)
-                ]));
+                listBody.appendChild(E('div', {
+                    'style': 'display:flex; gap:.2em; align-items:stretch; min-width:0;'
+                }, [input, removeButton]));
             });
             if (entries.length === 0) {
-                listBody.appendChild(E('tr', { 'class': 'tr cbi-section-table-row' },
-                    E('td', { 'class': 'td', 'colspan': 2 }, E('em', {}, _('No entries yet.')))));
+                listBody.appendChild(E('em', { 'style': 'grid-column:1 / -1;' }, _('No entries yet.')));
             }
         }
 
@@ -338,16 +341,12 @@ return view.extend({
                     E('label', { 'class': 'cbi-value-title' }, _('File Name')),
                     E('div', { 'class': 'cbi-value-field' }, nameInput)
                 ]),
-                E('table', { 'class': 'table cbi-section-table' }, [
-                    E('thead', { 'class': 'thead cbi-section-table-thead' },
-                        E('tr', { 'class': 'tr cbi-section-table-titles' }, [
-                            E('th', { 'class': 'th cbi-section-table-cell' }, _('Domain Suffix')),
-                            E('th', { 'class': 'th cbi-section-table-cell' }, '')
-                        ])),
-                    listBody
-                ]),
                 E('div', { 'class': 'cbi-value' }, [
-                    E('div', { 'class': 'cbi-value-field' }, addButton)
+                    E('label', { 'class': 'cbi-value-title' }, _('Domain Suffix')),
+                    E('div', { 'class': 'cbi-value-field' }, [
+                        listBody,
+                        E('div', { 'style': 'margin-top:.4em;' }, addButton)
+                    ])
                 ]),
                 E('div', { 'class': 'cbi-page-actions' }, [saveButton])
             ])
