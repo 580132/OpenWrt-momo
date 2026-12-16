@@ -827,3 +827,21 @@ msgstr "只能编辑普通 JSON 文件。"
 
 msgid "Rule directory is unavailable."
 msgstr "规则目录不可用。"
+
+msgid "Domain Suffix"
+msgstr "域名后缀"
+
+msgid "Add Entry"
+msgstr "添加条目"
+
+msgid "Remove"
+msgstr "移除"
+
+msgid "No entries yet."
+msgstr "暂无条目。"
+
+msgid "This file has a structure the list editor cannot represent, so it is not overwritten."
+msgstr "该文件的结构无法用列表表示，已拒绝覆盖保存。"
+
+msgid "Edit the domain suffix entries of the rule files in /etc/gg/rules/ as a list. Saving writes the file back and does not reload the service."
+msgstr "以列表方式编辑 /etc/gg/rules/ 中规则文件的域名后缀条目。保存会写回文件，不会重载服务。"

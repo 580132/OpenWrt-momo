@@ -820,3 +820,21 @@ msgstr ""
 
 msgid "Rule directory is unavailable."
 msgstr ""
+
+msgid "Domain Suffix"
+msgstr ""
+
+msgid "Add Entry"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "No entries yet."
+msgstr ""
+
+msgid "This file has a structure the list editor cannot represent, so it is not overwritten."
+msgstr ""
+
+msgid "Edit the domain suffix entries of the rule files in /etc/gg/rules/ as a list. Saving writes the file back and does not reload the service."
+msgstr ""
