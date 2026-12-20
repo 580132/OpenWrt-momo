@@ -863,3 +863,6 @@ msgstr "检查间隔（秒）"
 
 msgid "Consecutive Failures"
 msgstr "连续失败次数"
+
+msgid "Watched Groups"
+msgstr "监控分组（可多选）"

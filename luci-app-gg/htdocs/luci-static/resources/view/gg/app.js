@@ -4,6 +4,7 @@
 'require uci';
 'require poll';
 'require ui';
+'require fs';
 'require tools.gg as gg';
 
 function renderStatus(running) {
@@ -291,7 +292,10 @@ return view.extend({
             // resolveDefault so that an unavailable procedure only costs the
             // Core Update section instead of aborting the whole page, which is
             // what Promise.all would do on a rejected call
-            L.resolveDefault(gg.coreInfo(), {})
+            L.resolveDefault(gg.coreInfo(), {}),
+            // the running profile supplies the selector groups for the
+            // failover watcher
+            L.resolveDefault(fs.read('/etc/gg/run/config.json'), '')
         ]);
     },
     render: function (data) {
@@ -302,6 +306,14 @@ return view.extend({
         const profiles = data[3];
         const coreInfo = data[4] ?? {};
         const latestVersions = { stable: '', preview: '' };
+        const selectorGroups = [];
+        try {
+            const runConfig = JSON.parse(data[5] ?? '');
+            for (const outbound of runConfig.outbounds ?? []) {
+                if (outbound.type === 'selector')
+                    selectorGroups.push(outbound.tag);
+            }
+        } catch (e) { /* no running profile yet */ }
 
         let m, s, o;
 
@@ -522,9 +534,12 @@ return view.extend({
         o = s.option(form.Flag, 'enabled', _('Enable Failover'));
         o.rmempty = false;
 
-        o = s.option(form.Value, 'group', _('Watched Group'));
+        o = s.option(form.MultiValue, 'group', _('Watched Groups'));
         o.optional = true;
         o.placeholder = _('All selector groups');
+        for (const group of selectorGroups) {
+            o.value(group, group);
+        }
 
         o = s.option(form.Value, 'interval', _('Check Interval'));
         o.datatype = 'uinteger';

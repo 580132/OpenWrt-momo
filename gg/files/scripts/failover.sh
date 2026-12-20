@@ -6,18 +6,22 @@
 # (services[type=api] in the running profile) using the `sing-box api` client.
 # When the member currently selected in a selector stops passing its URL test
 # while another member passes it, the selection is switched to the first
-# working member. Direct-like members have no URL test and are never switched.
+# working member and the original member is remembered. As soon as the
+# original member passes its URL test again, the selection is switched back.
+# Direct-like members have no URL test and are never switched.
 
 . "$IPKG_INSTROOT/etc/gg/scripts/include.sh"
 . "$IPKG_INSTROOT/lib/functions.sh"
 
 RUN_CONFIG="$RUN_DIR/config.json"
 STATE_FILE="$TEMP_DIR/failover.state"
+ORIGIN_FILE="$TEMP_DIR/failover.origin"
 GROUPS_FILE="$TEMP_DIR/failover.groups"
 
 api_host=""
 api_port=""
 api_secret=""
+WATCHED=""
 
 api_call() {
 	if [ -n "$api_secret" ]; then
@@ -25,6 +29,11 @@ api_call() {
 	else
 		sing-box api --url "http://$api_host:$api_port" "$@" 2>/dev/null
 	fi
+}
+
+append_group() {
+	WATCHED="${WATCHED}$1
+"
 }
 
 # Reads the API service endpoint from the profile that is currently running.
@@ -69,8 +78,39 @@ non_node_type() {
 	return 1
 }
 
-# Checks one selector group. Returns 0 when the group is fine or was switched,
-# 1 when the selected member is still unhealthy after the check.
+# Rollback records: group<TAB>origin<TAB>fallback, one line per group.
+
+get_record() {
+	# $1 = group, $2 = field number (2 = origin, 3 = fallback)
+	[ -f "$ORIGIN_FILE" ] || return 1
+	local row
+	row=$(awk -F'\t' -v g="$1" '$1 == g { print; exit }' "$ORIGIN_FILE")
+	[ -n "$row" ] || return 1
+	printf '%s\n' "$row" | cut -f "$2"
+}
+
+set_record() {
+	# $1 = group, $2 = origin, $3 = fallback
+	local tmp="$ORIGIN_FILE.tmp"
+	if [ -f "$ORIGIN_FILE" ]; then
+		awk -F'\t' -v g="$1" '$1 != g' "$ORIGIN_FILE" > "$tmp"
+	else
+		: > "$tmp"
+	fi
+	printf '%s\t%s\t%s\n' "$1" "$2" "$3" >> "$tmp"
+	mv "$tmp" "$ORIGIN_FILE"
+}
+
+clear_record() {
+	[ -f "$ORIGIN_FILE" ] || return 0
+	local tmp="$ORIGIN_FILE.tmp"
+	awk -F'\t' -v g="$1" '$1 != g' "$ORIGIN_FILE" > "$tmp"
+	mv "$tmp" "$ORIGIN_FILE"
+}
+
+# Checks one selector group. Returns 0 when the group is fine, was switched or
+# was rolled back, 1 when the selected member is still unhealthy after the
+# check.
 check_group() {
 	local group="$1" retries="$2" prev="$3"
 
@@ -86,6 +126,39 @@ check_group() {
 	local rows
 	rows=$(printf '%s\n' "$out" | awk -F'\t' 'NR > 3 && NF >= 3')
 	[ -n "$rows" ] || return 0
+
+	local origin fallback
+	origin=$(get_record "$group" 2) || origin=""
+	fallback=$(get_record "$group" 3) || fallback=""
+
+	# A manual selection change cancels the pending rollback.
+	if [ -n "$origin" ] && [ "$selected" != "$fallback" ]; then
+		clear_record "$group"
+		origin=""
+		fallback=""
+	fi
+
+	# The originally selected member is available again: roll back to it.
+	if [ -n "$origin" ]; then
+		local origin_row origin_type origin_delay
+		origin_row=$(printf '%s\n' "$rows" | awk -F'\t' -v tag="$origin" '$1 == tag { print; exit }')
+		if [ -z "$origin_row" ]; then
+			# the member no longer exists in this group
+			clear_record "$group"
+			origin=""
+			fallback=""
+		else
+			origin_type=$(printf '%s\n' "$origin_row" | cut -f 2)
+			origin_delay=$(printf '%s\n' "$origin_row" | cut -f 3)
+			if ! non_node_type "$origin_type" && has_delay "$origin_delay"; then
+				if api_call group select "$group" "$origin" >/dev/null; then
+					log "Failover" "$group: $origin is available again, switched back from $selected ($origin_delay)."
+					clear_record "$group"
+					return 0
+				fi
+			fi
+		fi
+	fi
 
 	local sel_row
 	sel_row=$(printf '%s\n' "$rows" | awk -F'\t' -v tag="$selected" '$1 == tag { print; exit }')
@@ -117,14 +190,24 @@ check_group() {
 	cand_delay=$(printf '%s\n' "$candidate" | cut -f 3)
 
 	if api_call group select "$group" "$cand_tag" >/dev/null; then
-		log "Failover" "$group: $selected unavailable, switched to $cand_tag ($cand_delay)."
+		if [ -z "$origin" ]; then
+			# remember the originally selected member for the rollback
+			set_record "$group" "$selected" "$cand_tag"
+			log "Failover" "$group: $selected unavailable, switched to $cand_tag ($cand_delay)."
+		elif [ "$cand_tag" = "$origin" ]; then
+			clear_record "$group"
+			log "Failover" "$group: $selected unavailable, switched back to $origin ($cand_delay)."
+		else
+			set_record "$group" "$origin" "$cand_tag"
+			log "Failover" "$group: $selected unavailable, switched to $cand_tag ($cand_delay)."
+		fi
 		return 0
 	fi
 	return 1
 }
 
 main() {
-	local enabled interval retries only_group
+	local enabled interval retries
 	local prev cur g
 
 	while :; do
@@ -132,7 +215,6 @@ main() {
 		config_get_bool enabled "failover" "enabled" 1
 		config_get interval "failover" "interval" 30
 		config_get retries "failover" "retries" 2
-		config_get only_group "failover" "group" ""
 
 		case "$interval" in ''|*[!0-9]*) interval=30 ;; esac
 		[ "$interval" -lt 10 ] && interval=10
@@ -154,8 +236,18 @@ main() {
 		prev=""
 		[ -f "$STATE_FILE" ] && prev=$(cat "$STATE_FILE")
 
-		if [ -n "$only_group" ]; then
-			printf '%s\n' "$only_group" > "$GROUPS_FILE"
+		WATCHED=""
+		config_list_foreach "failover" "group" append_group
+		if [ -z "$WATCHED" ]; then
+			# a single string value written before the multi select existed
+			local single
+			config_get single "failover" "group" ""
+			[ -n "$single" ] && WATCHED="$single
+"
+		fi
+
+		if [ -n "$WATCHED" ]; then
+			printf '%s' "$WATCHED" > "$GROUPS_FILE"
 		else
 			api_call group list |
 				awk -F'\t' '$2 == "selector" { print $1 }' > "$GROUPS_FILE"

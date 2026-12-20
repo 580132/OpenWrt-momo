@@ -856,3 +856,6 @@ msgstr ""
 
 msgid "Consecutive Failures"
 msgstr ""
+
+msgid "Watched Groups"
+msgstr ""
