@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=gg
 PKG_VERSION:=2026.10.14
-PKG_RELEASE:=15
+PKG_RELEASE:=16
 
 PKG_LICENSE:=GPL-3.0+
 PKG_MAINTAINER:=Joseph Mory <morytyann@gmail.com>
@@ -36,6 +36,7 @@ define Package/gg/install
 	$(INSTALL_BIN) $(CURDIR)/files/scripts/include.sh $(1)/etc/gg/scripts/include.sh
 	$(INSTALL_BIN) $(CURDIR)/files/scripts/debug.sh $(1)/etc/gg/scripts/debug.sh
 	$(INSTALL_BIN) $(CURDIR)/files/scripts/update_core.sh $(1)/etc/gg/scripts/update_core.sh
+	$(INSTALL_BIN) $(CURDIR)/files/scripts/failover.sh $(1)/etc/gg/scripts/failover.sh
 
 
 	$(INSTALL_DIR) $(1)/etc/config

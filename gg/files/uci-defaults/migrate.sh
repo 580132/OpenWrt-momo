@@ -65,6 +65,15 @@ fi
 # rules directory for installations predating the editor
 mkdir -p "$IPKG_INSTROOT/etc/gg/rules"
 
+# failover
+# node failover watchdog settings
+section_failover=$(uci -q get gg.failover); [ -z "$section_failover" ] && {
+	uci set gg.failover=failover
+	uci set gg.failover.enabled=1
+	uci set gg.failover.interval=30
+	uci set gg.failover.retries=2
+}
+
 # commit
 uci commit gg
 

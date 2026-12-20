@@ -23,6 +23,7 @@ SH_DIR="$HOME_DIR/scripts"
 INCLUDE_SH="$SH_DIR/include.sh"
 DEBUG_SH="$SH_DIR/debug.sh"
 UPDATE_CORE_SH="$SH_DIR/update_core.sh"
+FAILOVER_SH="$SH_DIR/failover.sh"
 
 ## core
 CORE_PATH="/usr/bin/sing-box"
@@ -63,6 +64,7 @@ get_paths() {
 	json_add_string include_sh "$INCLUDE_SH"
 	json_add_string debug_sh "$DEBUG_SH"
 	json_add_string update_core_sh "$UPDATE_CORE_SH"
+	json_add_string failover_sh "$FAILOVER_SH"
 
 	json_add_string core_path "$CORE_PATH"
 	json_add_string core_dir "$CORE_DIR"

@@ -845,3 +845,21 @@ msgstr "该文件的结构无法用列表表示，已拒绝覆盖保存。"
 
 msgid "Edit the domain suffix entries of the rule files in /etc/gg/rules/ as a list. Saving writes the file back and does not reload the service."
 msgstr "以列表方式编辑 /etc/gg/rules/ 中规则文件的域名后缀条目。保存会写回文件，不会重载服务。"
+
+msgid "Failover"
+msgstr "故障切换"
+
+msgid "Enable Failover"
+msgstr "启用故障切换"
+
+msgid "Watched Group"
+msgstr "监控分组"
+
+msgid "All selector groups"
+msgstr "留空则监控所有 selector 分组"
+
+msgid "Check Interval"
+msgstr "检查间隔（秒）"
+
+msgid "Consecutive Failures"
+msgstr "连续失败次数"

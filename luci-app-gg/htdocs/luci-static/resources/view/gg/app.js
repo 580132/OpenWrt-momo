@@ -517,6 +517,25 @@ return view.extend({
         o.rmempty = false;
 
 
+        s = m.section(form.NamedSection, 'failover', 'failover', _('Failover'));
+
+        o = s.option(form.Flag, 'enabled', _('Enable Failover'));
+        o.rmempty = false;
+
+        o = s.option(form.Value, 'group', _('Watched Group'));
+        o.optional = true;
+        o.placeholder = _('All selector groups');
+
+        o = s.option(form.Value, 'interval', _('Check Interval'));
+        o.datatype = 'uinteger';
+        o.default = '30';
+        o.placeholder = '30';
+
+        o = s.option(form.Value, 'retries', _('Consecutive Failures'));
+        o.datatype = 'uinteger';
+        o.default = '2';
+        o.placeholder = '2';
+
         s = m.section(form.NamedSection, 'procd', 'procd', _('procd Config'));
 
         s.tab('general', _('General Config'));

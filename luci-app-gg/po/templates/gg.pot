@@ -838,3 +838,21 @@ msgstr ""
 
 msgid "Edit the domain suffix entries of the rule files in /etc/gg/rules/ as a list. Saving writes the file back and does not reload the service."
 msgstr ""
+
+msgid "Failover"
+msgstr ""
+
+msgid "Enable Failover"
+msgstr ""
+
+msgid "Watched Group"
+msgstr ""
+
+msgid "All selector groups"
+msgstr ""
+
+msgid "Check Interval"
+msgstr ""
+
+msgid "Consecutive Failures"
+msgstr ""
