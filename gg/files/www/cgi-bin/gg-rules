@@ -137,16 +137,17 @@ function normalizeDomain(value) {
 	return domain;
 }
 
-// domain_suffix matches the suffix itself and every subdomain of it.
-function isCovered(domain, entries) {
+// domain_suffix matches the suffix itself and every subdomain of it; return
+// the suffix that covers the domain, or null.
+function findCovering(domain, entries) {
 	const labels = split(domain, '.');
 	for (let suffix in entries) {
 		for (let i = 0; i < length(labels); i++) {
 			if (join('.', slice(labels, i)) == suffix)
-				return true;
+				return suffix;
 		}
 	}
-	return false;
+	return null;
 }
 
 function renderDoc(version, entries) {
@@ -181,7 +182,7 @@ function listFiles() {
 		const parsed = loadRule(m[1]);
 		if (!parsed)
 			continue;
-		push(rules, { tag: m[1], count: length(parsed.entries) });
+		push(rules, { tag: m[1], count: length(parsed.entries), entries: parsed.entries });
 	}
 	return rules;
 }
@@ -230,7 +231,23 @@ function handle() {
 	}
 
 	if (method == 'GET') {
-		respond(200, 'OK', { ok: true, rules: listFiles() });
+		const files = listFiles();
+		const rules = [];
+		for (let file in files)
+			push(rules, { tag: file.tag, count: file.count });
+
+		// optional lookup: which rule files already cover a domain
+		const matches = [];
+		const lookup = (type(query.domain) == 'string') ? normalizeDomain(query.domain) : null;
+		if (lookup) {
+			for (let file in files) {
+				const hit = findCovering(lookup, file.entries);
+				if (hit)
+					push(matches, { tag: file.tag, entry: hit });
+			}
+		}
+
+		respond(200, 'OK', { ok: true, rules: rules, matches: matches });
 		return;
 	}
 
@@ -252,7 +269,7 @@ function handle() {
 		return;
 	}
 
-	if (isCovered(domain, parsed.entries)) {
+	if (findCovering(domain, parsed.entries) != null) {
 		respond(200, 'OK', { ok: true, tag: tag, domain: domain, added: false });
 		return;
 	}
