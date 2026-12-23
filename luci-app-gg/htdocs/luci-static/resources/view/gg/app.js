@@ -513,6 +513,11 @@ return view.extend({
         o.value('preview', _('Preview'));
         o.default = 'stable';
         o.rmempty = false;
+
+        o = s.option(form.Value, 'api_token', _('API Token'));
+        o.readonly = true;
+        o.description = _('Token for the zashboard rule action (/cgi-bin/gg-rules).');
+
         o = s.option(form.Value, 'start_delay', _('Start Delay'));
         o.datatype = 'uinteger';
         o.placeholder = _('Start Immidiately');

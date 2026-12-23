@@ -74,6 +74,15 @@ section_failover=$(uci -q get gg.failover); [ -z "$section_failover" ] && {
 	uci set gg.failover.retries=2
 }
 
+# api token
+# token for the local rules endpoint (/cgi-bin/gg-rules) used by zashboard
+api_token=$(uci -q get gg.config.api_token)
+[ -z "$api_token" ] && {
+	api_token=$(cat /proc/sys/kernel/random/uuid 2>/dev/null | tr -d '-')
+	[ -n "$api_token" ] || api_token=$(date +%s | md5sum | cut -c1-32)
+	uci set gg.config.api_token="$api_token"
+}
+
 # commit
 uci commit gg
 

@@ -866,3 +866,9 @@ msgstr "连续失败次数"
 
 msgid "Watched Groups"
 msgstr "监控分组（可多选）"
+
+msgid "API Token"
+msgstr "API 令牌"
+
+msgid "Token for the zashboard rule action (/cgi-bin/gg-rules)."
+msgstr "供 zashboard 的「加入规则」操作使用的令牌（/cgi-bin/gg-rules）。"

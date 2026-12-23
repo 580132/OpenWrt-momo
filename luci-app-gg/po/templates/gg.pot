@@ -859,3 +859,9 @@ msgstr ""
 
 msgid "Watched Groups"
 msgstr ""
+
+msgid "API Token"
+msgstr ""
+
+msgid "Token for the zashboard rule action (/cgi-bin/gg-rules)."
+msgstr ""
